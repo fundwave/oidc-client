@@ -1,6 +1,6 @@
 {
   "name": "@fundwave/oidc-client",
-  "version": "3.1.1-loggedOutError.0",
+  "version": "3.1.1-loggedOutError.1",
   "description": "Client for managing tokens for API Calls",
   "license": "MIT",
   "author": "The Fundwave Authors",
