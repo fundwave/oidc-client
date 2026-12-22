@@ -98,7 +98,7 @@ export class OIDCClient {
       this.sessionStorage?.removeItem("idToken");
       this.sessionStorage?.removeItem("accessToken");
       this.localStorage?.removeItem("refreshToken");
-      if (typeof document !== "undefined") document.dispatchEvent(new CustomEvent("logged-out", { bubbles: true, composed: true }));
+      if (typeof document !== "undefined") document.dispatchEvent(new CustomEvent("logged-out", { bubbles: true, composed: true, detail: { error: err } }));
     }
 
     return this.sessionStorage.getItem(tokenType) || undefined;

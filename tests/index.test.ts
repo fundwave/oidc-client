@@ -211,3 +211,28 @@ test("Refresh Token URL (w/ malformed base-url | trailing '/')", async () => {
   await OIDCClient.prepareHeaders();
   expect(suppliedRefreshPath).toEqual(expectedPefreshPath);
 });
+
+const networkError = new TypeError("Failed to fetch");
+
+test.each([
+  ["rejected refresh token", () => Promise.resolve({ status: 403 }), 403],
+  ["failed request", () => Promise.reject(networkError), networkError],
+])("logged-out event carries the refresh error (%s)", async (_name, fetchMock: () => Promise<any>, expectedError) => {
+  prepareToken("invalid");
+  (global as any).fetch = jest.fn(fetchMock);
+  const dispatchEvent = jest.fn();
+  (global as any).document = { dispatchEvent };
+
+  try {
+    await OIDCClient.getAccessToken();
+  } finally {
+    delete (global as any).document;
+  }
+
+  expect(dispatchEvent).toHaveBeenCalledTimes(1);
+  const event = dispatchEvent.mock.calls[0][0];
+  expect(event.type).toBe("logged-out");
+  expect(event.detail.error).toBe(expectedError);
+  expect(sessionStorage.getItem("token")).toBeFalsy();
+  expect(localStorage.getItem("refreshToken")).toBeFalsy();
+});
