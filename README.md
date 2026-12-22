@@ -55,7 +55,7 @@ Once the class has been instantiated, you can
   const accessToken = await oidcClient.getAccessToken("accessToken");
   ```
 
-- If the refresh-token call returns a `401`/`403` or any other error status, the library will throw an custom-event `logged-out`
+- If the refresh-token call returns a `401`/`403` or any other error status, the library will throw an custom-event `logged-out`, with the error in `event.detail.error` (the number `403` if the refresh token was rejected)
 
 ### Notes:
 
